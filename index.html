@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Two Wives In A Monogamous Relationship | Interactive Roleplay</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-primary: #fdf8f2;
+      --bg-secondary: #f6ede2;
+      --bg-card: rgba(255, 251, 246, 0.86);
+      --text-primary: #2d1f18;
+      --text-secondary: #685044;
+      --accent-primary: #c47d46;
+      --accent-secondary: #e2a86b;
+      --accent-glow: rgba(196, 125, 70, 0.35);
+      --border-color: rgba(196, 125, 70, 0.28);
+      --font-display: 'Playfair Display', serif;
+    }
+
+    body.mona-mode {
+      --bg-primary: #0b0914;
+      --bg-secondary: #130f24;
+      --bg-card: rgba(22, 17, 42, 0.84);
+      --text-primary: #f7f2ff;
+      --text-secondary: #b7a9d6;
+      --accent-primary: #ff3e9d;
+      --accent-secondary: #00e5ff;
+      --accent-glow: rgba(255, 62, 157, 0.45);
+      --border-color: rgba(0, 229, 255, 0.35);
+      --font-display: 'Space Grotesk', sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: 'Inter', sans-serif;
+      transition: background-color 0.7s cubic-bezier(0.22, 1, 0.36, 1), color 0.5s ease;
+      overflow-x: hidden;
+    }
+
+    .display-font {
+      font-family: var(--font-display);
+      transition: all 0.4s ease;
+    }
+
+    /* Animated Ambient Orbs */
+    .ambient-orb {
+      position: fixed;
+      border-radius: 9999px;
+      filter: blur(90px);
+      pointer-events: none;
+      z-index: 0;
+      transition: background 0.8s ease, transform 0.8s ease;
+      animation: floatOrb 14s ease-in-out infinite alternate;
+    }
+
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(35px, -25px) scale(1.08); }
+      100% { transform: translate(-25px, 30px) scale(0.95); }
+    }
+
+    /* Cyber Scanlines only in Mona Mode */
+    .scanlines {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 2;
+      opacity: 0;
+      background: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 3px,
+        rgba(0, 229, 255, 0.035) 4px
+      );
+      transition: opacity 0.6s ease;
+    }
+    body.mona-mode .scanlines {
+      opacity: 1;
+    }
+
+    /* Glitch & Warm Flash Transition Overlay */
+    .transition-flash {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 50;
+      opacity: 0;
+    }
+    .transition-flash.active-mona {
+      animation: cyberFlash 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .transition-flash.active-lisa {
+      animation: warmFlash 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @keyframes cyberFlash {
+      0% { opacity: 0; background: rgba(255, 62, 157, 0.45); transform: skewX(0deg); }
+      25% { opacity: 0.9; background: linear-gradient(90deg, rgba(255,62,157,0.5), rgba(0,229,255,0.5)); transform: skewX(-4deg); }
+      50% { opacity: 0.4; transform: skewX(3deg); }
+      100% { opacity: 0; transform: skewX(0deg); }
+    }
+
+    @keyframes warmFlash {
+      0% { opacity: 0; background: radial-gradient(circle, rgba(255,223,175,0.75) 0%, rgba(196,125,70,0.2) 100%); }
+      35% { opacity: 0.95; }
+      100% { opacity: 0; }
+    }
+
+    /* Kinetic Typography Entrance */
+    .reveal-up {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* 3D Tilt Cards & Shimmer Border */
+    .tilt-card-wrapper {
+      perspective: 1200px;
+    }
+    .tilt-card {
+      transform-style: preserve-3d;
+      transition: transform 0.18s ease-out, box-shadow 0.4s ease, border-color 0.4s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .tilt-card::before {
+      content: '';
+      position: absolute;
+      inset: -2px;
+      background: linear-gradient(125deg, transparent 20%, rgba(255, 255, 255, 0.35) 50%, transparent 80%);
+      transform: translateX(-120%);
+      transition: transform 0.75s ease;
+      pointer-events: none;
+      z-index: 15;
+    }
+    .tilt-card:hover::before {
+      transform: translateX(120%);
+    }
+
+    /* Floating Micro-Widgets */
+    .float-slow {
+      animation: bobbing 5s ease-in-out infinite;
+    }
+    .float-delayed {
+      animation: bobbing 6s ease-in-out 1.5s infinite;
+    }
+    @keyframes bobbing {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-10px) rotate(1.2deg); }
+    }
+
+    /* Audio Visualizer Bars */
+    .eq-bar {
+      width: 3px;
+      border-radius: 99px;
+      animation: equalize 0.9s ease-in-out infinite alternate;
+    }
+    @keyframes equalize {
+      0% { height: 6px; }
+      100% { height: 22px; }
+    }
+
+    /* Shimmer Wide CTA Banner */
+    .cta-banner-shimmer {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #c47d46 0%, #9c5928 50%, #c47d46 100%);
+      background-size: 200% 200%;
+      animation: gradientShift 6s ease infinite;
+    }
+    body.mona-mode .cta-banner-shimmer {
+      background: linear-gradient(135deg, #ff3e9d 0%, #7b2cbf 50%, #00b4d8 100%);
+      background-size: 200% 200%;
+    }
+    .cta-banner-shimmer::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.32), transparent);
+      transform: skewX(-20deg);
+      animation: sweepShine 3.8s infinite;
+    }
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    @keyframes sweepShine {
+      0% { left: -100%; }
+      45%, 100% { left: 160%; }
+    }
+
+    /* Blinking Typewriter Cursor */
+    .typing-cursor::after {
+      content: '▋';
+      display: inline-block;
+      margin-left: 3px;
+      animation: blink 0.85s infinite;
+      color: var(--accent-primary);
+    }
+    @keyframes blink {
+      0%, 50% { opacity: 1; }
+      51%, 100% { opacity: 0; }
+    }
+
+    /* Custom Cursor Aura */
+    #cursor-aura {
+      position: fixed;
+      width: 320px;
+      height: 320px;
+      border-radius: 50%;
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      z-index: 1;
+      background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
+      transition: background 0.5s ease;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-amber-500/30">
+
+  <!-- Particle Canvas -->
+  <canvas id="particle-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-[1]"></canvas>
+
+  <!-- Cursor Glow Aura -->
+  <div id="cursor-aura" class="hidden md:block"></div>
+
+  <!-- Ambient Background Orbs -->
+  <div id="orb-1" class="ambient-orb w-96 h-96 top-[-60px] left-[-80px]" style="background: rgba(226, 168, 107, 0.35);"></div>
+  <div id="orb-2" class="ambient-orb w-[28rem] h-[28rem] bottom-[10%] right-[-90px]" style="background: rgba(196, 125, 70, 0.25); animation-delay: -5s;"></div>
+
+  <!-- Scanlines & Persona Transition Flash -->
+  <div class="scanlines"></div>
+  <div id="transition-flash" class="transition-flash"></div>
+
+  <!-- Top Sticky Navigation & Persona Switcher -->
+  <header class="sticky top-0 z-40 backdrop-blur-md border-b transition-colors duration-500" style="background-color: var(--bg-card); border-color: var(--border-color);">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 group" title="Two personas, one masterpiece.">
+        <span id="live-dot" class="w-2.5 h-2.5 rounded-full bg-amber-500 animate-ping"></span>
+        <span class="display-font font-bold tracking-widest text-base sm:text-lg flex items-center gap-1.5">
+          <span class="transition-colors duration-300" style="color: var(--accent-secondary);">MONA</span>
+          <span class="opacity-40 font-light">|</span>
+          <span class="transition-colors duration-300" style="color: var(--accent-primary);">LISA</span>
+        </span>
+      </div>
+
+      <!-- Interactive Persona Toggle Button -->
+      <button id="persona-toggle" type="button" class="group relative inline-flex items-center gap-2.5 px-4 py-2 rounded-full font-semibold text-xs sm:text-sm shadow-md transition-all duration-300 hover:scale-105 active:scale-95 cursor-pointer border" style="background: var(--bg-primary); border-color: var(--accent-primary); color: var(--text-primary);">
+        <span id="toggle-icon" class="text-base transition-transform duration-500 group-hover:rotate-12">☀️</span>
+        <span>Switch Persona: <strong id="toggle-label" style="color: var(--accent-primary);">Lisa (IRL)</strong> ↔ <span class="opacity-75">Mona (VTuber)</span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="relative z-10">
+
+    <!-- HERO SECTION -->
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 pt-12 pb-16 md:pt-20 md:pb-24">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        
+        <!-- Left Hero Copy -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="reveal-up inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold tracking-wide uppercase border shadow-sm" style="background: var(--bg-card); border-color: var(--border-color); color: var(--accent-primary);">
+            <span id="hero-badge-icon">💍</span>
+            <span id="hero-badge-text">Slice-of-Life Romance • Dual-Persona Interactive Story</span>
+          </div>
+
+          <h1 class="reveal-up display-font text-4xl sm:text-5xl md:text-6xl font-bold leading-[1.12] tracking-tight" style="transition-delay: 100ms;">
+            Two Wives In A <br class="hidden sm:inline" />
+            <span id="hero-highlight" class="relative inline-block" style="color: var(--accent-primary);">
+              Monogamous Relationship
+              <span class="absolute left-0 -bottom-1.5 w-full h-1 rounded-full opacity-75" style="background: var(--accent-primary);"></span>
+            </span>
+          </h1>
+
+          <!-- Natural Human-Written Story Hook -->
+          <div class="reveal-up space-y-4 text-base sm:text-lg leading-relaxed rounded-2xl p-5 sm:p-6 border backdrop-blur-sm shadow-sm" style="transition-delay: 200ms; background: var(--bg-card); border-color: var(--border-color); color: var(--text-secondary);">
+            <p class="font-medium" style="color: var(--text-primary);">
+              Technically, you only married one woman. It just doesn't always feel that way.
+            </p>
+            <p>
+              On Twitch, she goes by <strong style="color: var(--accent-primary);">Mona</strong>—a cocky, sharp-tongued VTuber who loves giving her regulars a hard time. In person, she's <strong style="color: var(--accent-primary);">Lisa</strong>, your sweet 44-year-old wife who gets flustered the second you give her a real compliment.
+            </p>
+            <p>
+              You went from one of her regulars in chat to her husband, and today you're finally helping her pack up her cramped apartment to move into your place. Just try not to drop her PC rig.
+            </p>
+          </div>
+
+          <!-- Hero Action Buttons -->
+          <div class="reveal-up flex flex-wrap items-center gap-4 pt-2" style="transition-delay: 300ms;">
+            <a href="#scene-preview" class="px-6 py-3.5 rounded-xl font-bold text-sm sm:text-base text-white shadow-lg transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl" style="background: var(--accent-primary);">
+              Test Interactive Scene ↓
+            </a>
+            <a href="#character-cards" class="px-6 py-3.5 rounded-xl font-semibold text-sm sm:text-base border transition-all duration-300 hover:-translate-y-0.5" style="background: var(--bg-card); border-color: var(--border-color); color: var(--text-primary);">
+              Meet Lisa & Mona
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Hero Floating Interactive Micro-Widgets -->
+        <div class="lg:col-span-5 relative flex flex-col gap-5">
+          <!-- Widget 1: Moving Day Status Card -->
+          <div class="reveal-up float-slow rounded-2xl p-5 border shadow-xl backdrop-blur-md" style="transition-delay: 250ms; background: var(--bg-card); border-color: var(--border-color);">
+            <div class="flex items-center justify-between border-b pb-3 mb-3" style="border-color: var(--border-color);">
+              <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider" style="color: var(--accent-primary);">
+                <span>📦</span> Moving Day Checklist
+              </div>
+              <span class="text-xs px-2.5 py-0.5 rounded-full font-medium" style="background: var(--bg-secondary); color: var(--text-secondary);">Studio Apt → Your Home</span>
+            </div>
+            <ul class="space-y-2.5 text-sm">
+              <li class="flex items-center justify-between">
+                <span>Condenser Mic & Bubble Wrap</span>
+                <span class="text-emerald-500 font-semibold">✓ Packed</span>
+              </li>
+              <li class="flex items-center justify-between">
+                <span>Dual-Monitor VTuber Rig</span>
+                <span class="font-semibold animate-pulse" style="color: var(--accent-primary);">⚠ Handle With Care</span>
+              </li>
+              <li class="flex items-center justify-between">
+                <span>Cozy Sweaters & Plushies</span>
+                <span class="opacity-70">3 Boxes Left</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Widget 2: Live Twitch Chat & Audio Visualizer -->
+          <div class="reveal-up float-delayed rounded-2xl p-5 border shadow-xl backdrop-blur-md" style="transition-delay: 380ms; background: var(--bg-card); border-color: var(--border-color);">
+            <div class="flex items-center justify-between mb-3">
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 rounded text-[11px] font-extrabold uppercase tracking-wider bg-rose-600 text-white">OFFLINE RIG</span>
+                <span class="text-xs font-bold" style="color: var(--text-primary);">Mona_VTuber • Hot Mic</span>
+              </div>
+              <!-- Animated Equalizer -->
+              <div class="flex items-end gap-1 h-5">
+                <span class="eq-bar" style="background: var(--accent-primary); animation-delay: 0.1s;"></span>
+                <span class="eq-bar" style="background: var(--accent-secondary); animation-delay: 0.3s;"></span>
+                <span class="eq-bar" style="background: var(--accent-primary); animation-delay: 0.5s;"></span>
+                <span class="eq-bar" style="background: var(--accent-secondary); animation-delay: 0.2s;"></span>
+              </div>
+            </div>
+            <div class="space-y-2 text-xs rounded-xl p-3" style="background: var(--bg-secondary);">
+              <p><span class="font-bold text-pink-500">Mod_Regular:</span> <span style="color: var(--text-secondary);">Wait is Mona finally moving in with her husband??</span></p>
+              <p><span class="font-bold text-cyan-400">StarGazer99:</span> <span style="color: var(--text-secondary);">If he drops the GPU chat is rioting lol</span></p>
+              <p class="italic pt-1 border-t" style="border-color: var(--border-color); color: var(--accent-primary);">*Lisa blushes off-camera and quickly hits mute.*</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- CHARACTER SHOWCASE SECTION -->
+    <section id="character-cards" class="max-w-6xl mx-auto px-4 sm:px-6 py-14">
+      <div class="text-center max-w-2xl mx-auto mb-12 reveal-up">
+        <span class="text-xs font-bold uppercase tracking-widest" style="color: var(--accent-primary);">Two Sides, One Heart</span>
+        <h2 class="display-font text-3xl sm:text-4xl font-bold mt-2">Meet Your Wife—And Her Alter Ego</h2>
+        <p class="mt-3 text-sm sm:text-base" style="color: var(--text-secondary);">
+          Hover or tilt each character card, and click the voice line button to preview how she switches seamlessly between sweet IRL Lisa and teasing VTuber Mona.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10">
+
+        <!-- LISA CARD -->
+        <div class="reveal-up tilt-card-wrapper">
+          <div class="tilt-card rounded-3xl border p-5 sm:p-6 shadow-2xl backdrop-blur-md flex flex-col justify-between h-full" style="background: var(--bg-card); border-color: var(--border-color);">
+            <div>
+              <!-- Card Top Badge -->
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <span class="px-3 py-1 rounded-full text-xs font-bold bg-amber-500/15 text-amber-600 dark:text-amber-300 border border-amber-500/30">
+                  ☀️ IRL Wife • Domestic Mode
+                </span>
+                <span class="text-xs font-semibold opacity-80">44y • 180 cm • 70 kg • J-cup</span>
+              </div>
+
+              <!-- Character Artwork Frame -->
+              <div class="relative rounded-2xl overflow-hidden mb-5 border aspect-[4/5] bg-stone-900/20" style="border-color: var(--border-color);">
+                <img
+                  src="lisa_card.jpg"
+                  alt="Lisa - Newlywed Wife and Twitch VTuber"
+                  onerror="this.onerror=null; this.src='https://placehold.co/600x750/3d2b22/f5e6d3?text=LISA+%7C+Newlywed+Wife';"
+                  class="w-full h-full object-cover object-top transition-transform duration-700 hover:scale-105"
+                />
+                <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/45 to-transparent p-4 text-white">
+                  <h3 class="display-font text-2xl font-bold">Lisa</h3>
+                  <p class="text-xs text-amber-200 font-medium">Newlywed Wife & Twitch VTuber</p>
+                </div>
+              </div>
+
+              <!-- Natural Description -->
+              <p class="text-sm leading-relaxed mb-4" style="color: var(--text-secondary);">
+                Gentle, affectionate, and endlessly devoted. She’s the kind of woman who makes any room feel like home—attentive, softly spoken, and easily flustered whenever you catch her off guard with a sincere compliment.
+              </p>
+            </div>
+
+            <!-- Interactive Quote Trigger -->
+            <div class="pt-3 border-t space-y-3" style="border-color: var(--border-color);">
+              <button type="button" onclick="playCardQuote('lisa')" class="w-full py-2.5 px-4 rounded-xl font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all duration-300 hover:brightness-110 active:scale-98 cursor-pointer text-white shadow" style="background: #c47d46;">
+                <span>💬</span> Preview Lisa Dialogue Beat
+              </button>
+              <div id="quote-box-lisa" class="hidden rounded-xl p-3.5 text-xs sm:text-sm border" style="background: var(--bg-secondary); border-color: var(--border-color);">
+                <div class="font-mono text-[11px] opacity-75 mb-1">[Persona: Lisa | Mood: Affectionate, Gentle]</div>
+                <p id="quote-text-lisa" class="leading-relaxed"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- MONA CARD -->
+        <div class="reveal-up tilt-card-wrapper" style="transition-delay: 150ms;">
+          <div class="tilt-card rounded-3xl border p-5 sm:p-6 shadow-2xl backdrop-blur-md flex flex-col justify-between h-full" style="background: var(--bg-card); border-color: var(--border-color);">
+            <div>
+              <!-- Card Top Badge -->
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <span class="px-3 py-1 rounded-full text-xs font-bold bg-pink-500/15 text-pink-500 border border-pink-500/30">
+                  ⚡ VTuber Persona • Stream Mode
+                </span>
+                <span class="text-xs font-semibold opacity-80">Twitch Alter Ego</span>
+              </div>
+
+              <!-- Character Artwork Frame -->
+              <div class="relative rounded-2xl overflow-hidden mb-5 border aspect-[4/5] bg-indigo-950/30" style="border-color: var(--border-color);">
+                <img
+                  src="mona_card.jpg"
+                  alt="Mona - Lisa's Twitch VTuber Persona"
+                  onerror="this.onerror=null; this.src='https://placehold.co/600x750/19112b/ff6ec7?text=MONA+%7C+VTuber+Persona';"
+                  class="w-full h-full object-cover object-top transition-transform duration-700 hover:scale-105"
+                />
+                <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/45 to-transparent p-4 text-white">
+                  <h3 class="display-font text-2xl font-bold">Mona</h3>
+                  <p class="text-xs text-pink-300 font-medium">Lisa’s Twitch VTuber Persona</p>
+                </div>
+              </div>
+
+              <!-- Natural Description -->
+              <p class="text-sm leading-relaxed mb-4" style="color: var(--text-secondary);">
+                Cheeky, sharp-tongued, and effortlessly playful. Where IRL Lisa is sweet and bashful, Mona wears a smug grin, roasts you like her favorite chat regular, and acts like she runs the whole house—until you fluster her back into breaking character.
+              </p>
+            </div>
+
+            <!-- Interactive Quote Trigger -->
+            <div class="pt-3 border-t space-y-3" style="border-color: var(--border-color);">
+              <button type="button" onclick="playCardQuote('mona')" class="w-full py-2.5 px-4 rounded-xl font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all duration-300 hover:brightness-110 active:scale-98 cursor-pointer text-white shadow" style="background: linear-gradient(90deg, #ff3e9d, #7b2cbf);">
+                <span>🎙️</span> Preview Mona Dialogue Beat
+              </button>
+              <div id="quote-box-mona" class="hidden rounded-xl p-3.5 text-xs sm:text-sm border" style="background: var(--bg-secondary); border-color: var(--border-color);">
+                <div class="font-mono text-[11px] opacity-75 mb-1">[Persona: Mona | Mood: Teasing, Playful]</div>
+                <p id="quote-text-mona" class="leading-relaxed"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- INTERACTIVE VISUAL-NOVEL SCENE PREVIEWER -->
+    <section id="scene-preview" class="max-w-4xl mx-auto px-4 sm:px-6 py-14">
+      <div class="text-center mb-10 reveal-up">
+        <span class="text-xs font-bold uppercase tracking-widest" style="color: var(--accent-primary);">Live Turn Simulator</span>
+        <h2 class="display-font text-3xl sm:text-4xl font-bold mt-2">Experience a Turn in Real Time</h2>
+        <p class="mt-2 text-sm sm:text-base" style="color: var(--text-secondary);">
+          Pick an action below to see how Lisa reacts, switches personas, and updates her inner thoughts in the live status tracker.
+        </p>
+      </div>
+
+      <div class="reveal-up rounded-3xl border shadow-2xl overflow-hidden backdrop-blur-md" style="background: var(--bg-card); border-color: var(--border-color);">
+        
+        <!-- Top Scene Header Bar -->
+        <div class="px-4 sm:px-6 py-3.5 border-b flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm font-medium" style="background: var(--bg-secondary); border-color: var(--border-color);">
+          <span id="vn-header-bar">[ 📆 Date: Oct 12, 2026 | 🕖 Time: 09:30 AM | 📍 Location: Lisa's Old Apartment ]</span>
+          <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold" style="background: var(--accent-primary); color: #fff;">First-Person VN</span>
+        </div>
+
+        <!-- Interactive Choice Buttons -->
+        <div class="p-4 sm:p-6 border-b" style="border-color: var(--border-color);">
+          <p class="text-xs font-bold uppercase tracking-wider mb-3 opacity-75">Choose Your Action:</p>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <button type="button" onclick="triggerSceneChoice('compliment')" class="choice-btn text-left p-3.5 rounded-xl border text-xs sm:text-sm font-semibold transition-all duration-200 hover:-translate-y-0.5 cursor-pointer" style="background: var(--bg-primary); border-color: var(--border-color);">
+              💖 "You look gorgeous even covered in packing dust."
+            </button>
+            <button type="button" onclick="triggerSceneChoice('tease')" class="choice-btn text-left p-3.5 rounded-xl border text-xs sm:text-sm font-semibold transition-all duration-200 hover:-translate-y-0.5 cursor-pointer" style="background: var(--bg-primary); border-color: var(--border-color);">
+              😏 "Careful, or I'll tell Twitch chat how domestic you are."
+            </button>
+            <button type="button" onclick="triggerSceneChoice('pc')" class="choice-btn text-left p-3.5 rounded-xl border text-xs sm:text-sm font-semibold transition-all duration-200 hover:-translate-y-0.5 cursor-pointer" style="background: var(--bg-primary); border-color: var(--border-color);">
+              🖥️ Carefully lift her dual-monitor streaming PC rig.
+            </button>
+          </div>
+        </div>
+
+        <!-- VN Narrative & Dialogue Output -->
+        <div class="p-5 sm:p-7 space-y-4 min-h-[230px]">
+          <p id="vn-narrative" class="italic text-sm sm:text-base leading-relaxed" style="color: var(--text-secondary);">
+            *Cardboard boxes are stacked half-way up the walls of Lisa's cramped one-room apartment. Morning sunlight filters through the blinds as she kneels beside an open carton, carefully wrapping her condenser microphone in bubble wrap.*
+          </p>
+
+          <div class="rounded-2xl p-4 border transition-all duration-300" style="background: var(--bg-secondary); border-color: var(--border-color);">
+            <div id="vn-persona-tag" class="font-mono text-xs font-bold mb-1.5" style="color: var(--accent-primary);">
+              [Persona: Lisa | Mood: Affectionate, Gentle]
+            </div>
+            <div id="vn-dialogue" class="text-sm sm:text-base leading-relaxed">
+              <strong>Lisa</strong> | "Careful with that one, honey—it's heavier than it looks."
+            </div>
+          </div>
+
+          <!-- Signature Dark INFO / STATUS Card -->
+          <div class="rounded-xl overflow-hidden border border-neutral-700 bg-[#1e1e1e] text-neutral-200 font-mono text-xs shadow-inner">
+            <div class="px-4 py-2 bg-[#2d2d2d] border-b border-neutral-700 flex items-center justify-between">
+              <span class="font-bold tracking-wider text-neutral-300">INFO</span>
+              <span class="text-[11px] text-neutral-400">Live Character State</span>
+            </div>
+            <div class="p-4 space-y-1.5 leading-relaxed">
+              <div class="text-neutral-400 font-bold">STATUS</div>
+              <div>- Location: <span id="status-location">Lisa's Old Apartment</span></div>
+              <div>- Weather: <span id="status-weather">Clear, sunny morning</span></div>
+              <div>- Notes: <span id="status-notes">I arrived at Lisa's apartment to help pack her belongings and streaming setup.</span></div>
+              <div class="text-amber-300">- Inner thoughts of Lisa: <span id="status-thoughts">I still can't believe we're finally living together—seeing him help me makes my heart race.</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WIDE ANIMATED CTA BANNER -->
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 pt-6 pb-20">
+      <div class="reveal-up cta-banner-shimmer rounded-3xl p-8 sm:p-12 text-white shadow-2xl flex flex-col md:flex-row items-center justify-between gap-6">
+        <div class="space-y-2 text-center md:text-left max-w-2xl">
+          <div class="inline-block px-3 py-1 rounded-full bg-white/20 text-xs font-bold uppercase tracking-wider backdrop-blur-sm">
+            Ready to Start Moving Day?
+          </div>
+          <h2 class="display-font text-2xl sm:text-4xl font-bold leading-tight">
+            Step Into Her Apartment & Unpack Both Sides of Your Wife
+          </h2>
+          <p class="text-sm sm:text-base text-white/90">
+            Jump straight into Turn 1 on OOC.AI—whether you want sweet domestic romance with Lisa or playful late-night banter with Mona.
+          </p>
+        </div>
+
+        <a href="#top" onclick="window.scrollTo({top: 0, behavior: 'smooth'}); return false;" class="shrink-0 px-7 py-4 rounded-2xl bg-white text-neutral-900 font-extrabold text-sm sm:text-base shadow-xl transition-all duration-300 hover:scale-105 active:scale-95 flex items-center gap-2">
+          <span>Start Roleplay Now</span>
+          <span class="text-lg">→</span>
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="relative z-10 border-t py-6 text-center text-xs opacity-70" style="border-color: var(--border-color);">
+    Two Wives In A Monogamous Relationship • Interactive Character Showcase
+  </footer>
+
+  <script>
+    // ==========================================
+    // 1. DUAL-PERSONA THEME & PARTICLE ENGINE
+    // ==========================================
+    let isMonaMode = false;
+    const body = document.body;
+    const toggleBtn = document.getElementById('persona-toggle');
+    const toggleIcon = document.getElementById('toggle-icon');
+    const toggleLabel = document.getElementById('toggle-label');
+    const flashOverlay = document.getElementById('transition-flash');
+    const orb1 = document.getElementById('orb-1');
+    const orb2 = document.getElementById('orb-2');
+    const liveDot = document.getElementById('live-dot');
+
+    toggleBtn.addEventListener('click', () => {
+      isMonaMode = !isMonaMode;
+
+      // Trigger screen transition flash
+      flashOverlay.classList.remove('active-mona', 'active-lisa');
+      void flashOverlay.offsetWidth; // trigger reflow
+      flashOverlay.classList.add(isMonaMode ? 'active-mona' : 'active-lisa');
+
+      if (isMonaMode) {
+        body.classList.add('mona-mode');
+        toggleIcon.textContent = '⚡';
+        toggleLabel.textContent = 'Mona (VTuber)';
+        orb1.style.background = 'rgba(255, 62, 157, 0.32)';
+        orb2.style.background = 'rgba(0, 229, 255, 0.25)';
+        liveDot.classList.replace('bg-amber-500', 'bg-pink-500');
+      } else {
+        body.classList.remove('mona-mode');
+        toggleIcon.textContent = '☀️';
+        toggleLabel.textContent = 'Lisa (IRL)';
+        orb1.style.background = 'rgba(226, 168, 107, 0.35)';
+        orb2.style.background = 'rgba(196, 125, 70, 0.25)';
+        liveDot.classList.replace('bg-pink-500', 'bg-amber-500');
+      }
+      initParticles();
+    });
+
+    // ==========================================
+    // 2. CANVAS AMBIENT PARTICLE SYSTEM
+    // ==========================================
+    const canvas = document.getElementById('particle-canvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    function initParticles() {
+      particles = [];
+      const count = window.innerWidth < 640 ? 28 : 55;
+      for (let i = 0; i < count; i++) {
+        particles.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          size: Math.random() * 4 + 1.5,
+          speedX: (Math.random() - 0.5) * 0.6,
+          speedY: -Math.random() * 0.7 - 0.2,
+          alpha: Math.random() * 0.6 + 0.2,
+          shape: Math.random() > 0.7 ? 'heart' : 'circle',
+          hue: isMonaMode
+            ? (Math.random() > 0.5 ? '#ff3e9d' : '#00e5ff')
+            : (Math.random() > 0.4 ? '#e2a86b' : '#f4a261')
+        });
+      }
+    }
+
+    function drawHeart(x, y, size, color, alpha) {
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      const topCurveHeight = size * 0.3;
+      ctx.moveTo(x, y + topCurveHeight);
+      ctx.bezierCurveTo(x, y, x - size, y, x - size, y + topCurveHeight);
+      ctx.bezierCurveTo(x - size, y + (size + topCurveHeight) / 2, x, y + (size + topCurveHeight) / 1.2, x, y + size);
+      ctx.bezierCurveTo(x, y + (size + topCurveHeight) / 1.2, x + size, y + (size + topCurveHeight) / 2, x + size, y + topCurveHeight);
+      ctx.bezierCurveTo(x + size, y, x, y, x, y + topCurveHeight);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function animateParticles() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (const p of particles) {
+        p.x += p.speedX;
+        p.y += p.speedY;
+        if (p.y < -15) {
+          p.y = canvas.height + 15;
+          p.x = Math.random() * canvas.width;
+        }
+        if (p.x < -15) p.x = canvas.width + 15;
+        if (p.x > canvas.width + 15) p.x = -15;
+
+        if (p.shape === 'heart') {
+          drawHeart(p.x, p.y, p.size * 2.2, p.hue, p.alpha);
+        } else {
+          ctx.save();
+          ctx.globalAlpha = p.alpha;
+          ctx.fillStyle = p.hue;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+      }
+      requestAnimationFrame(animateParticles);
+    }
+
+    // ==========================================
+    // 3. CUSTOM CURSOR AURA & 3D TILT CARDS
+    // ==========================================
+    const cursorAura = document.getElementById('cursor-aura');
+    document.addEventListener('mousemove', (e) => {
+      if (cursorAura) {
+        cursorAura.style.left = e.clientX + 'px';
+        cursorAura.style.top = e.clientY + 'px';
+      }
+    });
+
+    document.querySelectorAll('.tilt-card').forEach((card) => {
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        const centerX = rect.width / 2;
+        const centerY = rect.height / 2;
+        const rotateX = ((y - centerY) / centerY) * -6;
+        const rotateY = ((x - centerX) / centerX) * 6;
+        card.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+      });
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = 'rotateX(0deg) rotateY(0deg)';
+      });
+    });
+
+    // ==========================================
+    // 4. CARD QUOTE TYPEWRITER PREVIEWS
+    // ==========================================
+    let cardTypeTimer = null;
+    function playCardQuote(who) {
+      const box = document.getElementById(`quote-box-${who}`);
+      const textEl = document.getElementById(`quote-text-${who}`);
+      box.classList.remove('hidden');
+
+      const name = who === 'lisa' ? 'Lisa' : 'Mona';
+      const line = who === 'lisa'
+        ? `"Careful with that one, honey—it's heavier than it looks."`
+        : `"Though honestly, if you drop my rig, chat is gonna riot and I'll have to make you cover my sub goal this month."`;
+
+      clearInterval(cardTypeTimer);
+      textEl.innerHTML = `<strong>${name}</strong> | <span class="typing-cursor"></span>`;
+      let i = 0;
+      cardTypeTimer = setInterval(() => {
+        if (i < line.length) {
+          textEl.innerHTML = `<strong>${name}</strong> | <span class="typing-cursor">${line.slice(0, i + 1)}</span>`;
+          i++;
+        } else {
+          textEl.innerHTML = `<strong>${name}</strong> | ${line}`;
+          clearInterval(cardTypeTimer);
+        }
+      }, 22);
+    }
+
+    // ==========================================
+    // 5. INTERACTIVE SCENE PREVIEWER LOGIC
+    // ==========================================
+    const scenePresets = {
+      compliment: {
+        time: '09:34 AM',
+        narrative: `*Lisa freezes mid-fold, a soft crimson flush spreading across her cheeks and the tips of her ears. She tucks a strand of long black hair behind her ear and looks away shyly, clutching a folded grey sweater to her chest.*`,
+        tag: '[Persona: Lisa | Mood: Flustered, Shy, Warm]',
+        speaker: 'Lisa',
+        dialogue: `"H-hey, don't just say things like that out of nowhere... I haven't even brushed my hair properly since we started packing."`,
+        notes: 'I complimented Lisa while packing, immediately making her blush and lose her composure.',
+        thoughts: 'Why does he still make my heart skip a beat like we just started dating? I’m 44 and acting like a schoolgirl...'
+      },
+      tease: {
+        time: '09:36 AM',
+        narrative: `*Her shy expression vanishes in half a second. Leaning against her desk with one hand on her hip, she shoots me a sharp, smug streamer grin—slipping effortlessly into her Mona persona.*`,
+        tag: '[Persona: Mona | Mood: Sardonic, Playful, Smug]',
+        speaker: 'Mona',
+        dialogue: `"Oh, please. Chat already knows I'm top-tier wife material. Besides, if you leak my domestic arc without a tier-three sub, I'm banning you from the kitchen."`,
+        notes: 'I teased her about exposing her housewife side to Twitch chat, prompting her to slip into Mona mode.',
+        thoughts: 'He loves it when I play along as Mona... though I really am going to cook him his favorite dinner tonight.'
+      },
+      pc: {
+        time: '09:40 AM',
+        narrative: `*As I lift her heavy dual-monitor tower carefully off the desk, Lisa hurries beside me to hold the apartment door open, watching every step I take with both amused banter and genuine worry.*`,
+        tag: '[Persona: Lisa | Mood: Grateful, Playful]',
+        speaker: 'Lisa',
+        dialogue: `"My hero. Seriously though, my whole livelihood is in your hands right now—and once that's in the trunk, we're officially roommates for life."`,
+        notes: 'I safely carried Lisa’s streaming PC toward the door while she held it open for me.',
+        thoughts: 'Watching him carry my whole setup into our new life together feels like a dream I never want to wake up from.'
+      }
+    };
+
+    let vnTypeTimer = null;
+    function triggerSceneChoice(key) {
+      const data = scenePresets[key];
+      if (!data) return;
+
+      document.getElementById('vn-header-bar').textContent = `[ 📆 Date: Oct 12, 2026 | 🕖 Time: ${data.time} | 📍 Location: Lisa's Old Apartment ]`;
+      document.getElementById('vn-narrative').textContent = data.narrative;
+      document.getElementById('vn-persona-tag').textContent = data.tag;
+      document.getElementById('status-notes').textContent = data.notes;
+      document.getElementById('status-thoughts').textContent = data.thoughts;
+
+      const dialogueEl = document.getElementById('vn-dialogue');
+      clearInterval(vnTypeTimer);
+      let i = 0;
+      vnTypeTimer = setInterval(() => {
+        if (i < data.dialogue.length) {
+          dialogueEl.innerHTML = `<strong>${data.speaker}</strong> | <span class="typing-cursor">${data.dialogue.slice(0, i + 1)}</span>`;
+          i++;
+        } else {
+          dialogueEl.innerHTML = `<strong>${data.speaker}</strong> | ${data.dialogue}`;
+          clearInterval(vnTypeTimer);
+        }
+      }, 20);
+    }
+
+    // ==========================================
+    // 6. SCROLL REVEAL OBSERVER & WINDOW ONLOAD
+    // ==========================================
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+
+    window.onload = function () {
+      document.querySelectorAll('.reveal-up').forEach((el) => observer.observe(el));
+      initParticles();
+      animateParticles();
+    };
+  </script>
+</body>
+</html>
